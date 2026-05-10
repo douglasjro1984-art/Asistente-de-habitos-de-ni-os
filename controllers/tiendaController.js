@@ -1,4 +1,4 @@
-const db = require('../db/connection'); // ajustá el path a tu conexión MySQL
+const db = require('../db/index'); 
 
 // ── POST /api/tienda/comprar ─────────────────────────────
 // El hijo canjea un premio. Se guarda en compras y se notifica al padre.
