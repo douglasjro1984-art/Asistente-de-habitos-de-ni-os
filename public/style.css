@@ -1,0 +1,345 @@
+@import url('https://fonts.googleapis.com/css2?family=Luckiest+Guy&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root {
+  --bg: #F2F4F5;
+  --surface: #FFFFFF;
+  --primary: #00A2FF;
+  --primary-h: #0084D1;
+  --accent: #00E676;
+  --danger: #FF3D00;
+  --warn: #F59E0B;
+  --text: #232527;
+  --muted: #64748b;
+  --border: #ced4da;
+  --r: 12px;
+  --shadow: 8px 8px 0px rgba(0,0,0,0.05);
+}
+
+body {
+  background:
+    linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+    url('https://www.transparenttextures.com/patterns/pixel-weave.png'),
+    #487e25;
+  background-attachment: fixed;
+  image-rendering: pixelated;
+  font-family: 'Luckiest Guy', system-ui, sans-serif;
+  color: var(--text);
+  margin: 0;
+}
+
+/* ── NAV ── */
+nav {
+  background: #232527;
+  padding: 1rem 1.5rem;
+  border-bottom: 4px solid #000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+}
+.nav-right-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.brand {
+  background-color: #0400e6;
+  font-size: 2.1rem;
+  font-weight: 700;
+  letter-spacing: .3px;
+  color: #fff;
+  padding: 0 6px;
+  border-radius: 6px;
+}
+/* Avatar emoji en navbar */
+#nav-avatar {
+  font-size: 1.6rem;
+}
+/* Badge de rol */
+.badge-rol {
+  font-size: 0.7em;
+  background: #000;
+  color: #fff;
+  padding: 2px 6px;
+  border-radius: 5px;
+}
+.nav-links button {
+  font-family: 'Luckiest Guy', cursive;
+  color: #FFFFFF !important;
+  text-shadow: 2px 2px 0px #000;
+  font-size: 1.1rem;
+  background: #393B3D;
+  border: 2px solid #000;
+  box-shadow: 0 3px 0 #000;
+  margin-left: 5px;
+  cursor: pointer;
+  border-radius: 6px;
+  padding: .3rem .7rem;
+}
+.nav-links button:hover { background: #c2e404; }
+.btn-logout { background: rgba(239,68,68,.35) !important; }
+.btn-logout:hover { background: rgba(239,68,68,.6) !important; }
+
+/* Botón de Voz */
+.btn-voice {
+  background: var(--warn) !important;
+  color: #FFFFFF !important;
+  text-shadow: 1px 1px 0px #000;
+  font-family: 'Luckiest Guy', cursive;
+  border: 2px solid #000;
+  border-radius: 6px;
+  cursor: pointer;
+  padding: .3rem .7rem;
+}
+.btn-voice:hover { transform: scale(1.05); background: #eab308 !important; }
+
+/* Badge puntos */
+.badge-puntos {
+  background: #FFD700;
+  color: #444;
+  padding: .5rem 1.2rem;
+  border-radius: 12px;
+  font-size: 1.1rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  border: 3px solid #B8860B;
+  box-shadow: 4px 4px 0px rgba(0,0,0,0.1);
+}
+
+/* ── CENTRADO ── */
+.center-wrap { display:flex; align-items:center; justify-content:center; min-height:100vh; padding:1rem; }
+
+/* ── CARD ── */
+.card {
+  background: var(--surface);
+  border-radius: var(--r);
+  box-shadow: var(--shadow);
+  padding: 2.2rem 1.8rem;
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: .9rem;
+}
+.card-icon { text-align:center; font-size:2.8rem; }
+.card h2   { text-align:center; font-size:1.5rem; }
+.form-card { max-width:480px; margin:0 auto; }
+
+/* ── INPUTS ── */
+input[type=text],input[type=email],input[type=password],input[type=number],input[type=time],select {
+  width: 100%;
+  border: 1.5px solid var(--border);
+  border-radius: 9px;
+  padding: .62rem .9rem;
+  font-size: .96rem;
+  outline: none;
+  transition: border-color .2s;
+  background: var(--surface);
+  color: var(--text);
+}
+input:focus, select:focus { border-color: var(--primary); }
+.row-inputs { display:grid; grid-template-columns:1fr 1fr; gap:.8rem; }
+
+/* Campos con label arriba */
+.campo-rol  { display:flex; flex-direction:column; gap:4px; }
+.input-group { display:flex; flex-direction:column; gap:6px; }
+.label-game  { font-family:'Luckiest Guy', cursive; font-size:.95rem; }
+.input-puntos { width:90px !important; }
+
+/* ── BOTONES ── */
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+  border: 3px solid rgba(0,0,0,0.2);
+  border-radius: 10px;
+  cursor: pointer;
+  padding: .72rem;
+  font-size: 1.1rem;
+  font-family: 'Luckiest Guy', cursive;
+  width: 100%;
+  box-shadow: 0 5px 0 #0077BE;
+  transition: all 0.1s;
+  text-shadow: 1px 1px 0px rgba(0,0,0,0.2);
+}
+.btn-primary:hover   { background:var(--primary-h); transform:translateY(-2px); box-shadow:0 7px 0 #0077BE; }
+.btn-primary:active  { transform:translateY(4px); box-shadow:0 1px 0 #0077BE; }
+.btn-sec {
+  background: var(--border); color:var(--text); border:none;
+  border-radius:9px; cursor:pointer; padding:.72rem;
+  font-size:1rem; width:100%; transition:background .2s;
+}
+.btn-sec:hover { background:#cbd5e1; }
+.btn-sm { border:none; border-radius:7px; cursor:pointer; padding:.38rem .75rem; font-size:.82rem; transition:.2s; }
+.btn-complete {
+  background: var(--accent); color:#fff;
+  box-shadow:0 5px 0 #00A352; border:3px solid rgba(0,0,0,0.1);
+}
+.btn-complete:hover  { background:#00C853; box-shadow:0 7px 0 #00A352; }
+.btn-complete:active { box-shadow:0 1px 0 #00A352; }
+.btn-done  { background:#e0e7ff; color:#4338ca; cursor:default; }
+.btn-edit  { background:#f1f5f9; color:var(--text); }
+.btn-edit:hover { background:#e2e8f0; }
+.btn-del   { background:#fee2e2; color:var(--danger); }
+.btn-del:hover  { background:#fecaca; }
+
+/* ── ALERTS ── */
+.alert {
+  padding:.7rem 1rem; border-radius:8px; font-size:.9rem;
+  background:#fee2e2; color:var(--danger); border:1px solid #fca5a5;
+}
+.alert.ok { background:#d1fae5; color:#065f46; border-color:#6ee7b7; }
+
+/* ── PÁGINA ── */
+.page { padding:1.5rem 2rem; max-width:1100px; margin:0 auto; }
+.page-header { display:flex; align-items:baseline; gap:1rem; margin-bottom:1.4rem; }
+.page-header h2 { font-size:1.4rem; }
+
+/* ── GRID ── */
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:1.1rem; }
+
+/* ── HABIT CARD ── */
+.hcard {
+  background: #C6C6C6;
+  border: 4px solid #1e1e1e;
+  border-radius: 0;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow:
+    inset 4px 4px 0px #F1F1F1,
+    inset -4px -4px 0px #555555,
+    8px 8px 0px rgba(0,0,0,0.3);
+  transition: transform 0.1s;
+  image-rendering: pixelated;
+  position: relative;
+}
+.hcard:hover { transform:scale(1.02); background:#D1D1D1; }
+.hcard.done  { background:#F0FFF4; border-color:var(--accent); opacity:.9; }
+.hcard.done::after {
+  content: "COMPLETADO";
+  position: absolute; top:10px; right:-25px;
+  background: var(--accent); color:white;
+  padding: 5px 30px; transform:rotate(45deg);
+  font-size:.7rem; font-weight:bold;
+  box-shadow:0 2px 4px rgba(0,0,0,0.2);
+}
+.hcard-top  { display:flex; align-items:center; gap:1rem; margin-bottom:1rem; }
+.hcard-icon { font-size:2.5rem; background:#F2F4F5; padding:10px; border-radius:12px; border:2px solid #DEE1E3; }
+.hcard h3   { margin:0; font-family:'Luckiest Guy',cursive; font-size:1.6rem; color:#000; text-shadow:2px 2px 0px rgba(255,255,255,0.3); text-transform:uppercase; letter-spacing:1px; }
+.hcard .desc { color:#1a1a1a; font-weight:bold; font-family:sans-serif; }
+.hcard-footer { display:flex; align-items:center; justify-content:space-between; margin-top:.8rem; flex-wrap:wrap; gap:.4rem; }
+.hcard .actions { display:flex; gap:.4rem; flex-wrap:wrap; }
+.pts-badge  { background:#FFF4E5; color:#D97706; padding:3px 10px; border-radius:20px; font-size:.85rem; font-weight:bold; border:1px solid #FCD34D; }
+
+/* ── HISTORIAL CARD ── */
+.rcard { background:var(--surface); border-radius:var(--r); box-shadow:var(--shadow); padding:1.1rem; display:flex; flex-direction:column; gap:.4rem; }
+.rcard .fecha { font-size:.82rem; color:var(--muted); }
+.rcard h4 { font-size:.95rem; }
+
+/* ── TIENDA ── */
+.tienda-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px,1fr));
+  gap: 15px;
+  padding: 20px;
+}
+.item-roblox {
+  background: white;
+  border: 3px solid #000;
+  border-radius: 10px;
+  padding: 10px;
+  text-align: center;
+  box-shadow: 0 5px 0 #000;
+}
+.item-roblox img { width:80px; height:80px; image-rendering:pixelated; }
+.btn-comprar {
+  background: #00E676;
+  color: white;
+  font-family: 'Luckiest Guy', cursive;
+  text-shadow: 1px 1px 0 #000;
+  border: 2px solid #000;
+  width: 100%;
+  cursor: pointer;
+  border-radius: 6px;
+  padding: .3rem;
+  margin-top: 6px;
+}
+
+/* ── EMOJI PICKER ── */
+.emoji-picker-label {
+  font-family: 'Luckiest Guy', cursive;
+  display: block;
+  margin-bottom: 8px;
+  font-size: .95rem;
+}
+.emoji-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.emoji-opt {
+  font-size: 1.8rem;
+  cursor: pointer;
+  border: 3px solid transparent;
+  border-radius: 10px;
+  padding: 4px 6px;
+  transition: transform .15s, border-color .15s;
+  background: none;
+}
+.emoji-opt:hover   { transform: scale(1.2); }
+.emoji-opt.selected {
+  border-color: #000;
+  background: #ffe066;
+  transform: scale(1.25);
+}
+
+/* ── UTILS ── */
+.hidden    { display:none !important; }
+.muted     { color:var(--muted); font-size:.9rem; }
+.link-row  { text-align:center; font-size:.88rem; color:var(--muted); }
+.link-row a { color:var(--primary); text-decoration:none; font-weight:600; }
+.link-row a:hover { text-decoration:underline; }
+.empty { color:var(--muted); text-align:center; padding: 90px; grid-column:1/-1; }
+
+/* Badge para mostrar ID del padre */
+#padre-id-info {
+  background: #FFD700;
+  color: #333;
+  font-size: 0.8rem;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-weight: bold;
+}
+
+/* ── ANIMACIONES ── */
+@keyframes bounce-in {
+  0%   { transform:scale(1); }
+  50%  { transform:scale(1.3); }
+  100% { transform:scale(1); }
+}
+.animate-points { animation: bounce-in 0.5s ease; }
+
+@keyframes pulse-border {
+  0%   { box-shadow:0 0 5px rgba(255,68,68,0.5); }
+  50%  { box-shadow:0 0 20px rgba(255,68,68,0.8); }
+  100% { box-shadow:0 0 5px rgba(255,68,68,0.5); }
+}
+@keyframes pulse-urgent {
+  0%   { background-color:#ffffff; }
+  50%  { background-color:#fff7ed; }
+  100% { background-color:#ffffff; }
+}
+
+/* ── RESPONSIVE ── */
+@media(max-width:600px) {
+  nav { flex-direction:column; gap:.7rem; }
+  .badge-puntos { order:-1; width:100%; justify-content:center; }
+}

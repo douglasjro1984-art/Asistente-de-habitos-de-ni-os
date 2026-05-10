@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Habitos Robux</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<nav id="navbar" class="hidden">
+  <div class="nav-left">
+    <span id="nav-avatar"></span>
+    <span class="brand"> Asistente de Habitos Robux</span>
+    <span id="rol-usuario" class="badge-rol">Padre</span>
+    <span id="padre-id-info" class="badge-rol hidden"></span>
+  </div>
+  <div class="nav-links">
+    
+    <button id="nav-habitos">Mis Hábitos</button>
+    <button id="nav-historial">Historial</button>
+    <button id="nav-tienda">🛒 Tienda</button>
+    <button id="nav-nuevo">+ Nuevo</button>
+    <button class="btn-logout" id="nav-salir">Salir</button>
+  </div>
+  <div class="nav-right-group">
+    <span id="display-puntos" class="badge-puntos">✨ 0 pts</span>
+    <button id="btn-voz" class="btn-voice">🔊 Escuchar</button>
+
+  </div>
+  <select id="selector-hijo" class="hidden" style="margin-left: 10px; padding: 5px;"></select>
+</nav>
+
+<!-- ══════════════ TIENDA ══════════════ -->
+<section id="v-tienda" class="page hidden">
+  <header class="header">
+    <h1>🛒 Robux Market</h1>
+    <p>Gasta tus monedas en premios reales</p>
+  </header>
+  <div class="tienda-grid">
+    <div class="item-roblox">
+        <img src="https://cdn-icons-png.flaticon.com/512/3172/3172551.png" alt="Cine">
+        <h4>Película</h4>
+        <p>⭐ 100 pts</p>
+        <button class="btn-comprar" data-item="Película" data-precio="100">COMPRAR</button>
+    </div>
+    <div class="item-roblox">
+        <img src="https://cdn-icons-png.flaticon.com/512/2396/2396684.png" alt="Parque">
+        <h4>Salida Parque</h4>
+        <p>⭐ 500 pts</p>
+        <button class="btn-comprar" data-item="Salida Parque" data-precio="500">COMPRAR</button>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ LOGIN ══════════════ -->
+<section id="v-login" class="center-wrap">
+  <div class="card">
+    <div class="card-icon">✅</div>
+    <h2>Asistente de Habitos Robux</h2>
+    <p class="muted">Construí mejores hábitos, un día a la vez</p>
+    <div id="err-login" class="alert hidden"></div>
+    <input id="l-email" type="email" placeholder="Email"/>
+    <input id="l-password" type="password" placeholder="Contraseña"/>
+    <button class="btn-primary" id="btn-login-submit">Iniciar sesión</button>
+    <p class="link-row">¿Sin cuenta? <a href="#">Registrarse</a></p>
+  </div>
+</section>
+
+<!-- ══════════════ REGISTRO ══════════════ -->
+<section id="v-registro" class="center-wrap hidden">
+  <div class="card">
+    <div class="card-icon">👤</div>
+    <h2>Crear Cuenta</h2>
+    <div id="err-reg" class="alert hidden"></div>
+    <div id="ok-reg" class="alert ok hidden"></div>
+
+    <input id="r-nombre" type="text" placeholder="Tu nombre"/>
+    <input id="r-email" type="email" placeholder="Correo electrónico"/>
+    <input id="r-password" type="password" placeholder="Crea una contraseña"/>
+
+    <div class="campo-rol">
+      <label class="label-game">¿Quién eres?</label>
+      <select id="r-rol">
+        <option value="hijo">🧒 Soy Hijo </option>
+        <option value="padre">👨‍👩‍👧 Soy Padre</option>
+      </select>
+    </div>
+
+    <!-- Este bloque debe estar FUERA del select -->
+    <div id="bloque-codigo-padre" class="hidden campo-rol">
+      <label class="label-game">🔗 ID del padre (solo para hijos):</label>
+      <input id="r-codigo-padre" type="number" placeholder="Ingresá el ID de tu papá/mamá">
+      <small class="muted">Preguntale a tus padres su ID de usuario</small>
+    </div>
+
+    <div id="bloque-emoji">
+      <span class="emoji-picker-label">🎨 Elegí tu avatar:</span>
+      <div class="emoji-grid" id="emoji-grid"></div>
+      <input type="hidden" id="r-avatar" value="😊"/>
+    </div>
+
+    <button class="btn-primary" id="btn-registrar-submit">¡REGISTRARME!</button>
+    <p class="link-row">¿Ya tenés cuenta? <a href="#">Entrar</a></p>
+  </div>
+</section>
+
+<!-- ══════════════ HÁBITOS ══════════════ -->
+<section id="v-habitos" class="page hidden">
+  <div class="page-header">
+    <h2>Mis Hábitos</h2>
+    <span id="fecha-hoy" class="muted"></span>
+  </div>
+  <div id="err-habitos" class="alert hidden"></div>
+  <div id="lista-habitos" class="grid"></div>
+</section>
+
+<!-- ══════════════ HISTORIAL ══════════════ -->
+<section id="v-historial" class="page hidden">
+  <h2>Historial de Completaciones</h2>
+  <div id="lista-historial" class="grid"></div>
+</section>
+
+<!-- ══════════════ NUEVO / EDITAR HÁBITO (solo padres) ══════════════ -->
+<section id="v-nuevo" class="page hidden">
+  <h2 id="form-titulo">Nuevo Hábito</h2>
+  <div class="card form-card">
+    <div id="err-form" class="alert hidden"></div>
+    <input type="hidden" id="f-id"/>
+
+    <div id="grupo-asignacion" class="hidden campo-rol">
+      <label class="label-game">🎯 ¿Para quién es esta misión?</label>
+      <select id="f-hijo-asignado" class="input-roblox"></select>
+    </div>
+
+    <input id="f-nombre" type="text" placeholder="Nombre del hábito *"/>
+    <input id="f-descripcion" type="text" placeholder="Descripción (opcional)"/>
+
+    <div class="row-inputs">
+      <select id="f-frecuencia">
+        <option value="diario">📅 Diario</option>
+        <option value="semanal">📆 Semanal</option>
+      </select>
+      <select id="f-categoria"></select>
+    </div>
+
+    <div class="input-group">
+      <label class="label-game">⭐ Puntos premio:</label>
+      <input type="number" id="f-puntos" value="10" min="1" max="999" class="input-puntos">
+    </div>
+
+    <div class="input-group">
+      <label class="label-game">⏰ Hora de Inicio:</label>
+      <input type="time" id="f-hora-inicio" value="08:00" class="input-roblox">
+      <label class="label-game">⏰ Hora Límite:</label>
+      <input type="time" id="f-hora-limite" value="23:59" class="input-roblox">
+    </div>
+
+    <button class="btn-primary" id="btn-guardar">Guardar hábito</button>
+    <button class="btn-sec" id="btn-cancelar">Cancelar</button>
+  </div>
+</section>
+
+<script src="app.js"></script>
+</body>
+</html>
